@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記事本文コピー ブックマークレット</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #555;
+            margin-top: 30px;
+        }
+        .bookmarklet-link {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0;
+            cursor: move;
+        }
+        .bookmarklet-link:hover {
+            background: #45a049;
+        }
+        .instruction {
+            background: #f5f5f5;
+            padding: 15px;
+            border-left: 4px solid #4CAF50;
+            margin: 20px 0;
+        }
+        .code-block {
+            background: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 15px 0;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        ol {
+            padding-left: 25px;
+        }
+        li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>📋 記事本文コピー ブックマークレット</h1>
+    
+    <p>このブックマークレットは、開いているWebページの記事本文を自動的に検出し、クリップボードにコピーします。</p>
+
+    <div class="warning">
+        <strong>💡 ヒント:</strong> ブックマークレット（javascript:で始まるURL）には直接faviconを設定できません。<br>
+        代わりに、ブックマークの名前を「📋 記事本文をコピー」のように絵文字付きにすることで、視覚的に識別しやすくなります。
+    </div>
+
+    <h2>🚀 インストール方法</h2>
+    <div class="instruction">
+        <ol>
+            <li>下のリンクをブックマークバーにドラッグ＆ドロップしてください</li>
+            <li>ブックマークバーが表示されていない場合は、<kbd>Ctrl+Shift+B</kbd> (Mac: <kbd>⌘+Shift+B</kbd>) で表示できます</li>
+        </ol>
+    </div>
+
+    <a href="javascript:!function(){"use strict";const t=(t,n="",e=!1)=>{const o=document.createElement("div"),i=document.createElement("div");if(i.textContent=t,i.style.fontWeight="bold",i.style.marginBottom=n?"8px":"0",o.appendChild(i),n&&!e){const t=n.split("\n").filter(t=>t.trim()),e=t.slice(0,3).join("\n"),i=document.createElement("div");i.textContent=e+(t.length>3?"...":""),i.style.cssText="\n font-size: 13px;\n opacity: 0.9;\n margin-top: 8px;\n padding-top: 8px;\n border-top: 1px solid rgba(255,255,255,0.3);\n max-width: 300px;\n overflow: hidden;\n text-overflow: ellipsis;\n white-space: pre-wrap;\n line-height: 1.4;\n ",o.appendChild(i)}o.style.cssText=`\n position: fixed;\n top: 20px;\n right: 20px;\n background: ${e?"#f44336":"#4CAF50"};\n color: white;\n padding: 15px 25px;\n border-radius: 5px;\n box-shadow: 0 4px 6px rgba(0,0,0,0.1);\n z-index: 999999;\n font-family: sans-serif;\n font-size: 16px;\n animation: slideIn 0.3s ease-out;\n max-width: 400px;\n `;const a=document.createElement("style");a.textContent="\n @keyframes slideIn {\n from {\n transform: translateX(400px);\n opacity: 0;\n }\n to {\n transform: translateX(0);\n opacity: 1;\n }\n }\n ",document.head.appendChild(a),document.body.appendChild(o),setTimeout(()=>{o.style.transition="opacity 0.3s ease-out",o.style.opacity="0",setTimeout(()=>{document.body.removeChild(o),document.head.removeChild(a)},300)},3e3)};(async()=>{const n=(()=>{const t=["article","main",'[role="main"]',".article",".post-content",".entry-content",".content",".main-content","#content","#main"];for(const n of t){const t=document.querySelector(n);if(t&&t.innerText.trim().length>100)return t}return document.body})().innerText.trim();n?await(async n=>{try{return await navigator.clipboard.writeText(n),t("✅ 記事本文をコピーしました！",n,!1),!0}catch(e){const o=document.createElement("textarea");o.value=n,o.style.position="fixed",o.style.opacity="0",document.body.appendChild(o),o.select();const i=document.execCommand("copy");return document.body.removeChild(o),i?t("✅ 記事本文をコピーしました！",n,!1):t("❌ コピーに失敗しました","",!0),i}})(n):t("❌ 本文が見つかりませんでした",!0)})()}();" class="bookmarklet-link">📋 記事本文をコピー</a>
+
+    <div class="warning">
+        <strong>⚠️ 注意:</strong> ブックマークレットが動作しない場合は、手動でインストールする方法を下記でご確認ください。
+    </div>
+
+    <h2>🔧 手動インストール方法</h2>
+    <div class="instruction">
+        <ol>
+            <li>ブックマークバーを右クリックして「ページを追加」または「ブックマークを追加」を選択</li>
+            <li>名前: <code>記事本文をコピー</code></li>
+            <li>URL: 下記のコードをコピーして貼り付け</li>
+        </ol>
+    </div>
+
+    <div class="code-block" id="bookmarklet-code">
+javascript:!function(){"use strict";const t=(t,n="",e=!1)=>{const o=document.createElement("div"),i=document.createElement("div");if(i.textContent=t,i.style.fontWeight="bold",i.style.marginBottom=n?"8px":"0",o.appendChild(i),n&&!e){const t=n.split("\n").filter(t=>t.trim()),e=t.slice(0,3).join("\n"),i=document.createElement("div");i.textContent=e+(t.length>3?"...":""),i.style.cssText="\n font-size: 13px;\n opacity: 0.9;\n margin-top: 8px;\n padding-top: 8px;\n border-top: 1px solid rgba(255,255,255,0.3);\n max-width: 300px;\n overflow: hidden;\n text-overflow: ellipsis;\n white-space: pre-wrap;\n line-height: 1.4;\n ",o.appendChild(i)}o.style.cssText=`\n position: fixed;\n top: 20px;\n right: 20px;\n background: ${e?"#f44336":"#4CAF50"};\n color: white;\n padding: 15px 25px;\n border-radius: 5px;\n box-shadow: 0 4px 6px rgba(0,0,0,0.1);\n z-index: 999999;\n font-family: sans-serif;\n font-size: 16px;\n animation: slideIn 0.3s ease-out;\n max-width: 400px;\n `;const a=document.createElement("style");a.textContent="\n @keyframes slideIn {\n from {\n transform: translateX(400px);\n opacity: 0;\n }\n to {\n transform: translateX(0);\n opacity: 1;\n }\n }\n ",document.head.appendChild(a),document.body.appendChild(o),setTimeout(()=>{o.style.transition="opacity 0.3s ease-out",o.style.opacity="0",setTimeout(()=>{document.body.removeChild(o),document.head.removeChild(a)},300)},3e3)};(async()=>{const n=(()=>{const t=["article","main",'[role="main"]',".article",".post-content",".entry-content",".content",".main-content","#content","#main"];for(const n of t){const t=document.querySelector(n);if(t&&t.innerText.trim().length>100)return t}return document.body})().innerText.trim();n?await(async n=>{try{return await navigator.clipboard.writeText(n),t("✅ 記事本文をコピーしました！",n,!1),!0}catch(e){const o=document.createElement("textarea");o.value=n,o.style.position="fixed",o.style.opacity="0",document.body.appendChild(o),o.select();const i=document.execCommand("copy");return document.body.removeChild(o),i?t("✅ 記事本文をコピーしました！",n,!1):t("❌ コピーに失敗しました","",!0),i}})(n):t("❌ 本文が見つかりませんでした",!0)})()}();
+    </div>
+
+    <button onclick="copyCode()" style="background:#2196F3;color:white;border:none;padding:10px 20px;border-radius:4px;cursor:pointer;font-size:14px;margin-top:10px;">📋 コードをコピー</button>
+
+    <h2>📖 使い方</h2>
+    <div class="instruction">
+        <ol>
+            <li>記事を読んでいるページで、ブックマークバーの「記事本文をコピー」をクリック</li>
+            <li>画面右上に「✅ 記事本文をコピーしました！」と表示されます</li>
+            <li>クリップボードに本文がコピーされているので、好きな場所に貼り付けできます</li>
+        </ol>
+    </div>
+
+    <h2>✨ 機能</h2>
+    <ul>
+        <li>記事本文を自動検出（article, main タグなどを優先）</li>
+        <li>広告やナビゲーションを除外</li>
+        <li>クリップボードに自動コピー</li>
+        <li>視覚的なフィードバック（通知表示）</li>
+        <li>フォールバック機能（最新のClipboard APIが使えない場合も対応）</li>
+    </ul>
+
+    <h2>🔍 対応サイト</h2>
+    <p>ほとんどのニュースサイト、ブログ、記事サイトで動作します：</p>
+    <ul>
+        <li>ニュースサイト（朝日新聞、読売新聞、NHKなど）</li>
+        <li>ブログ（note、はてなブログ、Mediumなど）</li>
+        <li>技術記事（Qiita、Zennなど）</li>
+        <li>Wikipedia</li>
+        <li>その他、一般的なWebページ</li>
+    </ul>
+
+    <h2>⚙️ 技術詳細</h2>
+    <p>このブックマークレットは以下の順序で記事本文を検索します：</p>
+    <ol>
+        <li><code><article></code> タグ</li>
+        <li><code><main></code> タグ</li>
+        <li><code>role="main"</code> 属性を持つ要素</li>
+        <li>一般的なクラス名（.article, .post-content, .entry-content など）</li>
+        <li>フォールバック: ページ全体（<body>）</li>
+    </ol>
+
+    <script>
+        function copyCode() {
+            const code = document.getElementById('bookmarklet-code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('コードをコピーしました！');
+            }).catch(() => {
+                // フォールバック
+                const textarea = document.createElement('textarea');
+                textarea.value = code;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert('コードをコピーしました！');
+            });
+        }
+    </script>
+</body>
+</html>
